@@ -24,6 +24,15 @@ Open http://localhost:3000.
 This build ships with **procedurally-drawn placeholders** instead of real
 footage, so the site works end-to-end with zero binary assets committed:
 
+- **Scroll-expansion intro** (`components/ScrollHero.tsx`, above `Hero.tsx`):
+  a wheel-driven "scroll to expand" media section — the box grows to full
+  bleed as you scroll, then reveals a text block, before handing off to
+  normal page scroll. Currently wired to a plain white placeholder image
+  (`public/hero/white-placeholder.png`) in place of real video. To swap in
+  real onboard footage: change `mediaType` to `"video"` and point `mediaSrc`
+  (and optionally `bgImageSrc`) at a real clip in `components/ScrollHero.tsx`.
+  The underlying primitive lives at `components/ui/scroll-expansion-hero.tsx`.
+
 - **Hero** (`components/Hero.tsx`): an animated CSS/canvas "speed streaks on
   asphalt" placeholder. To use a real go-karting clip, drop it at
   `public/videos/hero-kart.mp4` and set
@@ -53,6 +62,8 @@ footage, so the site works end-to-end with zero binary assets committed:
 app/            Next.js App Router entry (layout, page, global styles)
 components/     All UI: Hero, PaperCard, Nav, section components,
                 ScrollScrubTrack (the scroll-scrub engine)
+components/ui/  Third-party/registry-style primitives (shadcn convention) —
+                currently just scroll-expansion-hero.tsx
 lib/track.ts    Track outline (SVG path), corner labels, synthetic speed curve
 public/         Static assets — videos/ and track-frames/ are placeholder
                 directories with setup instructions in their own README

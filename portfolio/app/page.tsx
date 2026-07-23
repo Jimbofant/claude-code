@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import ScrollHero from "@/components/ScrollHero";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import WebDevSection from "@/components/WebDevSection";
@@ -11,6 +12,9 @@ export default function Home() {
     <>
       <Nav />
       <main>
+        <div id="top">
+          <ScrollHero />
+        </div>
         <Hero />
         <About />
         <WebDevSection />

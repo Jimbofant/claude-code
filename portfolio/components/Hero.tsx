@@ -17,7 +17,7 @@ const streaks = [
 
 export default function Hero() {
   return (
-    <section id="top" className="relative h-screen w-full overflow-hidden bg-asphalt">
+    <section className="relative h-screen w-full overflow-hidden bg-asphalt">
       {/* Placeholder "hero video": animated asphalt + motion streaks + drifting kart silhouette. */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-asphalt via-asphalt-light to-asphalt" />
